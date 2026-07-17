@@ -190,6 +190,10 @@ Only add if the primary `aws-devops-agent` endpoint is unreachable AND SigV4 cre
     "aws-mcp": {
       "command": "uvx",
       "timeout": 100000,
+      "env": {
+        "AWS_REGION": "us-east-1",
+        "AWS_DEFAULT_REGION": "us-east-1"
+      },
       "args": [
         "mcp-proxy-for-aws@latest",
         "https://aws-mcp.us-east-1.api.aws/mcp",
@@ -200,6 +204,8 @@ Only add if the primary `aws-devops-agent` endpoint is unreachable AND SigV4 cre
   }
 }
 ```
+
+Use `--metadata AWS_REGION=...` for the remote AWS MCP Server's default operating Region, and set `AWS_REGION` / `AWS_DEFAULT_REGION` in the local proxy environment when botocore needs a Region for credential refresh.
 
 For Sigv4 only: After writing the new MCP config, inform the user that the MCP server has been written successfully. Proceed to the next step.
 

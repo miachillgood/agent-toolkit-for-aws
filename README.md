@@ -91,6 +91,10 @@ Kiro setup has two independent parts: the AWS MCP Server (for runtime AWS API ac
   "mcpServers": {
     "aws": {
       "command": "uvx",
+      "env": {
+        "AWS_REGION": "us-west-2",
+        "AWS_DEFAULT_REGION": "us-west-2"
+      },
       "args": [
         "mcp-proxy-for-aws@1.6.3",
         "https://aws-mcp.us-east-1.api.aws/mcp",
@@ -101,6 +105,8 @@ Kiro setup has two independent parts: the AWS MCP Server (for runtime AWS API ac
   }
 }
 ```
+
+`--metadata AWS_REGION=...` sets the default Region used by the remote AWS MCP Server for AWS operations. The local `mcp-proxy-for-aws` process may still need `AWS_REGION` or `AWS_DEFAULT_REGION` in its environment for botocore credential refresh and profile resolution.
 
 > **Note:** It is recommended to pin to a specific version (e.g., `@1.6.3`) to ensure reproducible behavior and protect against supply chain risks. We recommend regularly checking [PyPI](https://pypi.org/project/mcp-proxy-for-aws/) for new stable versions and updating accordingly.
 
