@@ -1,23 +1,16 @@
 ---
 name: agents-build
 description: >
-  Use when adding capabilities to an existing agent project — memory,
-  app integration, VPC, multi-agent, migration, model changes, browser,
-  code interpreter, or resource removal. Triggers on: "add memory",
-  "remember across sessions", "call agent from app", "invoke agent from
-  code", "auth to call agent", "streaming responses", "VPC", "VPC
-  connectivity", "VPC error", "can't reach from VPC", "multi-agent",
-  "A2A", "A2A auth", "orchestrator not delegating", "specialist not
-  called", "migrate Bedrock Agent", "after import", "migration issue",
-  "framework for migration", "change model", "browser tool", "code
-  interpreter", "delete agent", "tear down", "agentcore remove",
-  "cross-account memory", "resource-based policy on memory", "pay for
-  x402 content", "402 Payment Required", "microtransactions", "paid API
-  or tool".
-  Not for connecting to external APIs via Gateway — use agents-connect.
-  Not for scaffolding a new project — use agents-get-started.
-  Not for CLI/dev server errors — use agents-debug.
-  Strands vs LangGraph in a migration context routes here.
+  Use when adding capabilities to an existing agent project: memory, app
+  integration, VPC, multi-agent routing, migration, model changes, browser,
+  code interpreter, payments, or teardown. Triggers include add memory,
+  remember across sessions, call agent from app, auth to call agent, streaming
+  responses, VPC connectivity, multi-agent, A2A, migrate Bedrock Agent, change
+  model, browser tool, code interpreter, delete agent, cross-account memory,
+  and x402-paid API/tool access. Not for Gateway/API connections (use
+  agents-connect), new-project scaffolding (use agents-get-started), or
+  CLI/dev-server debugging (use agents-debug). Strands vs LangGraph migration
+  questions also route here.
 allowed-tools: Read Grep Glob Bash
 metadata:
   type: skill
